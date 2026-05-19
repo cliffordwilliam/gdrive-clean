@@ -109,12 +109,12 @@ load_token() {
   if [[ -n "$token_val" ]]; then
     TOKEN="$token_val"
   elif [[ -n "$token_file" ]]; then
-    [[ ! -f "$token_file" ]] && error "Token file not found: $token_file"
+    if [[ ! -f "$token_file" ]]; then error "Token file not found: $token_file"; fi
     TOKEN=$(tr -d '[:space:]' < "$token_file")
   else
     error "No token provided.\nUse --token-file ~/gdrive-token.txt or --token TOKEN\nGet a token from: https://developers.google.com/oauthplayground\nScope: https://www.googleapis.com/auth/drive"
   fi
-  [[ -z "$TOKEN" ]] && error "Token is empty. Check your token file."
+  if [[ -z "$TOKEN" ]]; then error "Token is empty. Check your token file."; fi
 }
 
 # ── Drive API ─────────────────────────────────────────────────────────────────
